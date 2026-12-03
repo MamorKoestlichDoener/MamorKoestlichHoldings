@@ -8,313 +8,653 @@
 <style>
 :root {
   --gold: #d8b45b;
-  --light: #f8e7ae;
-  --dark: #080706;
+  --light: #f4dfaa;
+  --black: #090806;
+  --panel: #15120c;
 }
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
 body {
   margin: 0;
-  color: #f8f2e5;
+  color: #f5efdf;
   background:
-    radial-gradient(ellipse at 50% 10%, #332716, transparent 45%),
-    linear-gradient(140deg,#080706,#17130c,#080706);
-  font-family: Georgia,serif;
-  min-height: 100vh;
+    radial-gradient(ellipse at 50% 0%, #302411, transparent 42%),
+    linear-gradient(145deg,#080706,#17130d,#080706);
+  font-family: Georgia, serif;
 }
-header {
+
+.topbar {
   text-align: center;
-  padding: 110px 20px 85px;
+  padding: 14px;
+  border-bottom: 1px solid #b58b3d44;
+  color: var(--gold);
+  font: 10px Arial;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+header {
+  padding: 100px 20px 85px;
+  text-align: center;
   animation: fade 1.5s ease;
 }
+
 .kicker {
   color: var(--gold);
-  font: 11px Arial;
+  font: 10px Arial;
   letter-spacing: 5px;
   text-transform: uppercase;
 }
+
 h1 {
-  font-size: clamp(42px,8vw,85px);
+  font-size: clamp(43px,8vw,82px);
   font-weight: normal;
+  line-height: .98;
   margin: 25px 0;
-  line-height: 1;
 }
+
 h1 span {
   display: block;
   color: var(--light);
   font-style: italic;
 }
-.subtitle {
-  color: #b8ad96;
+
+.tagline {
+  font: 10px Arial;
   letter-spacing: 4px;
-  font: 11px Arial;
+  color: #b9ad94;
 }
-.line {
+
+.gold-rule {
   height: 1px;
+  max-width: 900px;
+  margin: auto;
   background: linear-gradient(90deg,transparent,var(--gold),transparent);
-  max-width: 800px;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  padding: 20px;
+  border-bottom: 1px solid #b58b3d33;
+}
+
+nav a {
+  text-decoration: none;
+  color: #c9b98e;
+  font: 10px Arial;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .3s;
+}
+
+nav a:hover { color: white; }
+
+main {
+  width: min(1000px,90%);
   margin: auto;
 }
-main {
-  max-width: 760px;
-  width: 90%;
-  margin: 70px auto 100px;
+
+section {
+  padding: 75px 0;
+  scroll-margin-top: 20px;
 }
-.heading {
-  text-align: center;
-  margin-bottom: 35px;
-}
-.heading small {
+
+.section-kicker {
   color: var(--gold);
-  letter-spacing: 4px;
   font: 10px Arial;
+  letter-spacing: 4px;
+  text-align: center;
   text-transform: uppercase;
 }
-.heading h2 {
-  font-size: 32px;
+
+h2 {
+  text-align: center;
+  font-size: clamp(28px,4vw,39px);
+  font-weight: normal;
+  color: var(--light);
+  margin: 14px 0 25px;
+}
+
+.intro {
+  max-width: 720px;
+  margin: auto;
+  text-align: center;
+  color: #bdb39e;
+  font: 14px/2 Arial;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+  margin-top: 38px;
+}
+
+.panel {
+  padding: 27px 24px;
+  border: 1px solid #b58b3d55;
+  background: linear-gradient(145deg,#211a0e,#0f0d09);
+  transition: .3s;
+}
+
+.panel:hover {
+  transform: translateY(-6px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 35px #d8b45b25;
+}
+
+.panel small {
+  color: var(--gold);
+  letter-spacing: 2px;
+  font: 10px Arial;
+}
+
+.panel h3 {
+  color: var(--light);
+  font-size: 21px;
   font-weight: normal;
 }
-.site {
-  display: block;
-  padding: 27px;
-  border-radius: 5px;
+
+.panel p {
+  color: #b6ad9c;
+  font: 12px/1.8 Arial;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 35px;
+}
+
+.info {
+  padding: 25px;
+  background: var(--panel);
+  border: 1px solid #b58b3d44;
+}
+
+.info small {
+  color: var(--gold);
+  font: 10px Arial;
+  letter-spacing: 2px;
+}
+
+.info p {
+  color: #c0b7a5;
+  font: 13px/1.8 Arial;
+}
+
+.portfolio {
+  max-width: 720px;
+  margin: 35px auto;
+}
+
+.site-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px;
   color: #211908;
   text-decoration: none;
   background: linear-gradient(110deg,#a77b2e,#f8e7ae,#c49b49);
-  font: bold 19px Arial;
-  box-shadow: 0 0 30px #d8b45b30;
+  font: bold 16px Arial;
+  border: 1px solid #f0d58b;
+  box-shadow: 0 9px 35px #d8b45b20;
   transition: .3s;
-  animation: fade 1.5s ease;
+  overflow: hidden;
+  position: relative;
 }
-.site:hover {
-  transform: translateY(-7px);
-  box-shadow: 0 0 45px #d8b45b80;
+
+.site-link:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px #d8b45b50;
 }
-.site span {
-  float: right;
+
+.site-sub {
+  display: block;
+  font: 9px Arial;
+  letter-spacing: 2px;
+  margin-top: 6px;
+  color: #60491d;
 }
+
 .coming {
   text-align: center;
   color: #91836a;
-  font: 11px Arial;
+  font: 10px Arial;
   letter-spacing: 3px;
-  margin: 30px 0 90px;
+  margin-top: 25px;
 }
 
-/* NEUIGKEITEN */
-
-.news-grid {
+.news-list {
+  max-width: 790px;
+  margin: 35px auto;
   display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 18px;
+  gap: 15px;
 }
+
 .news {
-  background: linear-gradient(145deg,#241e12,#100e09);
-  border: 1px solid #b58b3d66;
-  border-radius: 5px;
   padding: 24px;
+  border-left: 2px solid var(--gold);
+  background: linear-gradient(90deg,#241c0f,#100e09);
+  border-top: 1px solid #b58b3d25;
+  border-bottom: 1px solid #b58b3d25;
   transition: .3s;
-  animation: fade 1.5s ease;
 }
+
 .news:hover {
-  transform: translateY(-5px);
-  border-color: var(--gold);
-  box-shadow: 0 10px 35px #d8b45b20;
+  transform: translateX(5px);
 }
+
 .news-date {
   color: var(--gold);
   font: 10px Arial;
   letter-spacing: 2px;
 }
+
 .news h3 {
   color: var(--light);
-  font-size: 20px;
   font-weight: normal;
-}
-.news p {
-  color: #aaa18d;
-  font: 13px/1.7 Arial;
-}
-.tag {
-  color: var(--gold);
-  font: 9px Arial;
-  letter-spacing: 2px;
-  border: 1px solid #b58b3d66;
-  padding: 6px;
-  display: inline-block;
+  font-size: 20px;
 }
 
-/* FOOTER */
+.news p {
+  color: #b9b09e;
+  font: 12px/1.8 Arial;
+}
+
+.contact {
+  text-align: center;
+  padding: 35px;
+  border: 1px solid #b58b3d55;
+  background: linear-gradient(140deg,#211a0f,#0e0c08);
+  max-width: 700px;
+  margin: 35px auto;
+}
+
+.contact p {
+  color: #bdb39e;
+  font: 13px/1.8 Arial;
+}
 
 footer {
+  border-top: 1px solid #b58b3d55;
   text-align: center;
   padding: 40px 20px;
-  border-top: 1px solid #b58b3d55;
 }
-.brand {
+
+.footer-brand {
   color: var(--light);
   letter-spacing: 2px;
 }
-.rights {
-  color: #91836a;
-  font: 11px Arial;
+
+.footer-note {
+  color: #95886d;
+  font: 10px Arial;
   margin-top: 12px;
 }
-button {
-  cursor: pointer;
-  margin-top: 25px;
-  padding: 13px 27px;
-  color: var(--light);
-  background: transparent;
-  border: 1px solid var(--gold);
-  letter-spacing: 3px;
-  transition: .3s;
-}
-button:hover {
-  background: var(--gold);
-  color: #171107;
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 22px;
+  margin: 20px;
 }
 
-/* IMPRESSUM */
+.footer-links a,
+.impressum-btn {
+  color: #d4bd80;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font: 10px Arial;
+  letter-spacing: 2px;
+}
+
+.footer-links a:hover,
+.impressum-btn:hover { color: white; }
 
 dialog {
-  background: #100e09;
+  width: min(440px,90%);
+  background: #110e09;
   color: white;
   border: 1px solid var(--gold);
-  border-radius: 5px;
-  padding: 35px;
-  max-width: 400px;
-  width: 85%;
+  padding: 30px;
   text-align: center;
 }
+
 dialog::backdrop {
   background: #000c;
   backdrop-filter: blur(6px);
 }
-dialog h2 { color: var(--light); }
+
 dialog p {
   font: 14px/2 Arial;
-  color: #d4c9b2;
+  color: #c9bea8;
 }
+
+.close {
+  padding: 12px 25px;
+  background: linear-gradient(110deg,#a77b2e,#f8e7ae);
+  border: none;
+  cursor: pointer;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+
 @keyframes fade {
   from { opacity: 0; transform: translateY(25px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@media(max-width:550px) {
-  .news-grid { grid-template-columns: 1fr; }
-  header { padding-top: 85px; }
+
+@media(max-width:700px) {
+  .grid { grid-template-columns: 1fr; }
+  .about-grid { grid-template-columns: 1fr; }
+  nav { gap: 16px; }
+  section { padding: 55px 0; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,*:before,*:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
 }
 </style>
 </head>
+
 <body>
 
+<div class="topbar">
+  Mamor Köstlich Holdings · Dönercity
+</div>
+
 <header>
-  <div class="kicker">Eine Marke von Mamor Köstlich</div>
+  <div class="kicker">
+    Eine unabhängige Unternehmensgruppe
+  </div>
+
   <h1>
     Mamor Köstlich
     <span>Holdings</span>
   </h1>
-  <div class="subtitle">UNSERE DIGITALE UNTERNEHMENSWELT</div>
+
+  <div class="tagline">
+    UNTERNEHMEN · BETEILIGUNGEN · ENTWICKLUNG
+  </div>
 </header>
 
-<div class="line"></div>
+<div class="gold-rule"></div>
+
+<nav>
+  <a href="#unternehmen">Unternehmen</a>
+  <a href="#bereiche">Geschäftsbereiche</a>
+  <a href="#portfolio">Portfolio</a>
+  <a href="#news">Presse</a>
+  <a href="#kontakt">Kontakt</a>
+</nav>
 
 <main>
 
-  <div class="heading">
-    <small>Das Portfolio</small>
-    <h2>Unsere Webseiten</h2>
-  </div>
+<section id="unternehmen" class="reveal">
+  <div class="section-kicker">Willkommen bei Mamor Köstlich</div>
+  <h2>Eine Gruppe. Viele Möglichkeiten.</h2>
 
-  <a class="site"
-     href="https://doner-coral.vercel.app"
-     target="_blank">
-    Der Dönerladen
-    <span>↗</span>
-  </a>
+  <p class="intro">
+    Mamor Köstlich Holdings ist eine fiktive
+    Unternehmensgruppe mit Sitz in Dönercity.
+    Unter einem gemeinsamen Dach werden
+    eigenständige Marken, digitale Projekte
+    und neue Geschäftsideen zusammengeführt.
+    Unser Anspruch ist es, unterschiedliche
+    Konzepte mit einer klaren Identität und
+    einem hohen Qualitätsanspruch
+    weiterzuentwickeln.
+  </p>
+
+  <div class="about-grid">
+    <div class="info">
+      <small>UNSER ANSPRUCH</small>
+      <p>
+        Langfristig denken, Ideen sorgfältig
+        entwickeln und starke Markenauftritte schaffen.
+      </p>
+    </div>
+
+    <div class="info">
+      <small>UNSER STANDORT</small>
+      <p>
+        Dönercity – der fiktive Hauptsitz
+        der Mamor Köstlich Unternehmensgruppe.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="bereiche" class="reveal">
+  <div class="section-kicker">Unsere Struktur</div>
+  <h2>Geschäftsbereiche</h2>
+
+  <p class="intro">
+    Die Holdings vereint unterschiedliche
+    Tätigkeitsfelder. Weitere Bereiche können
+    künftig ergänzt werden.
+  </p>
+
+  <div class="grid">
+
+    <article class="panel">
+      <small>01 / GASTRONOMIE</small>
+      <h3>Gastronomie</h3>
+      <p>
+        Entwicklung und Betrieb eigenständiger
+        Gastronomiekonzepte und Marken.
+      </p>
+    </article>
+
+    <article class="panel">
+      <small>02 / DIGITALES</small>
+      <h3>Digitale Projekte</h3>
+      <p>
+        Konzeption, Gestaltung und Betreuung
+        digitaler Plattformen und Webauftritte.
+      </p>
+    </article>
+
+    <article class="panel">
+      <small>03 / ENTWICKLUNG</small>
+      <h3>Neue Geschäftsfelder</h3>
+      <p>
+        Prüfung und Entwicklung neuer Ideen,
+        Kooperationen und Markenprojekte.
+      </p>
+    </article>
+
+  </div>
+</section>
+
+<section id="portfolio" class="reveal">
+  <div class="section-kicker">Marken & Beteiligungen</div>
+  <h2>Unser Portfolio</h2>
+
+  <p class="intro">
+    Ein Überblick über digitale Angebote
+    und Marken innerhalb der Unternehmensgruppe.
+  </p>
+
+  <div class="portfolio">
+    <a class="site-link"
+       href="https://doner-coral.vercel.app"
+       target="_blank"
+       rel="noopener noreferrer">
+
+      <span>
+        Der Dönerladen
+        <span class="site-sub">
+          MAMOR KÖSTLICH DÖNER
+        </span>
+      </span>
+
+      <span>↗</span>
+    </a>
+  </div>
 
   <div class="coming">
-    WEITERE WEBSEITEN FOLGEN
+    WEITERE MARKEN UND WEBSEITEN FOLGEN
   </div>
+</section>
 
-  <div class="heading">
-    <small>Aus dem Unternehmen</small>
-    <h2>Neuigkeiten</h2>
+<section id="news" class="reveal">
+  <div class="section-kicker">Pressebereich</div>
+  <h2>Unternehmensmeldungen</h2>
+
+  <p class="intro">
+    Aktuelle Informationen und Mitteilungen
+    aus der Unternehmensgruppe.
+  </p>
+
+  <div class="news-list">
+
+    <article class="news">
+      <div class="news-date">
+        03. DEZEMBER 2026 · UNTERNEHMEN
+      </div>
+      <h3>
+        Holdings bündelt digitale Projekte unter einem Dach
+      </h3>
+      <p>
+        Mamor Köstlich Holdings stellt eine
+        gemeinsame Plattform für die Präsentation
+        und Weiterentwicklung der gruppeneigenen
+        Projekte vor.
+      </p>
+    </article>
+
+    <article class="news">
+      <div class="news-date">
+        IN PLANUNG · PORTFOLIO
+      </div>
+      <h3>Weitere Markenauftritte vorgesehen</h3>
+      <p>
+        Die Unternehmensgruppe bereitet die
+        Aufnahme zusätzlicher Webseiten vor.
+        Neue Projekte werden nach ihrer
+        Veröffentlichung im Portfolio vorgestellt.
+      </p>
+    </article>
+
+    <article class="news">
+      <div class="news-date">
+        IN PLANUNG · ENTWICKLUNG
+      </div>
+      <h3>Prüfung neuer Geschäftsfelder</h3>
+      <p>
+        Im Rahmen der langfristigen Ausrichtung
+        werden weitere kreative Konzepte und
+        mögliche Tätigkeitsfelder geprüft.
+      </p>
+    </article>
+
   </div>
+</section>
 
-  <div class="news-grid">
+<section id="kontakt" class="reveal">
+  <div class="section-kicker">Kontakt</div>
+  <h2>Wir sind erreichbar.</h2>
 
-    <article class="news">
-      <div class="news-date">03. DEZEMBER 2026</div>
-      <h3>Holdings nimmt den Betrieb auf</h3>
-      <p>
-        Mamor Köstlich Holdings bündelt ab sofort
-        alle digitalen Projekte unter einem
-        gemeinsamen Unternehmensdach.
-      </p>
-      <span class="tag">UNTERNEHMEN</span>
-    </article>
+  <div class="contact">
+    <p>
+      Für allgemeine Anfragen und Informationen
+      zur Unternehmensgruppe steht die
+      Kontaktabteilung zur Verfügung.
+    </p>
 
-    <article class="news">
-      <div class="news-date">DEMNÄCHST</div>
-      <h3>Neue Webseiten geplant</h3>
-      <p>
-        Die Unternehmensgruppe arbeitet an
-        mehreren neuen digitalen Angeboten.
-        Weitere Informationen folgen.
-      </p>
-      <span class="tag">EXPANSION</span>
-    </article>
-
-    <article class="news">
-      <div class="news-date">DEMNÄCHST</div>
-      <h3>Digitale Expansion angekündigt</h3>
-      <p>
-        Die Holdings prüft neue Projekte und
-        zusätzliche Markenauftritte für das
-        eigene Web-Portfolio.
-      </p>
-      <span class="tag">STRATEGIE</span>
-    </article>
-
-    <article class="news">
-      <div class="news-date">LAUFEND</div>
-      <h3>Das Portfolio wächst</h3>
-      <p>
-        Weitere Webseiten werden nach ihrer
-        Veröffentlichung in das Portfolio
-        aufgenommen.
-      </p>
-      <span class="tag">PORTFOLIO</span>
-    </article>
-
+    <p>
+      <strong style="color:#e8d39b">
+        Mamor Köstlich Holdings
+      </strong><br>
+      Dönergasse -37 · 56799 Dönercity
+    </p>
   </div>
+</section>
+
 </main>
 
 <footer>
-  <div class="brand">
+  <div class="footer-brand">
     Mamor Köstlich Holdings 2026
   </div>
-  <div class="rights">
+
+  <div class="footer-note">
     Keine Rechte Vorbehalten
   </div>
-  <button onclick="document.getElementById('impressum').showModal()">
+
+  <div class="footer-links">
+    <a href="#unternehmen">Unternehmen</a>
+    <a href="#portfolio">Portfolio</a>
+    <a href="#news">Presse</a>
+  </div>
+
+  <button class="impressum-btn"
+    onclick="document.getElementById('impressum').showModal()">
     IMPRESSUM
   </button>
+
+  <div class="footer-note">
+    Fiktive Unternehmensgruppe · Alle Angaben sind erfunden.
+  </div>
 </footer>
 
 <dialog id="impressum">
-  <h2>Impressum</h2>
+  <h2 style="color:#f4dfaa">Impressum</h2>
+
   <p>
     <strong>Mamor Köstlich</strong><br>
     Dönergasse -37<br>
-    56799<br>
-    Dönercity
+    56799 Dönercity
   </p>
-  <p>Alle Angaben sind frei erfunden.</p>
-  <button onclick="document.getElementById('impressum').close()">
+
+  <p>
+    Alle Angaben sind frei erfunden
+    und dienen ausschließlich Unterhaltungszwecken.
+  </p>
+
+  <button class="close"
+    onclick="document.getElementById('impressum').close()">
     SCHLIESSEN
   </button>
 </dialog>
+
+<script>
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+}, {threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element => {
+  observer.observe(element);
+});
+</script>
 
 </body>
 </html>
