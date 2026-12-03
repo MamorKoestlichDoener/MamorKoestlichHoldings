@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mamor Köstlich Holdings</title>
+<style>
+:root {
+  --gold: #d8b45b;
+  --light: #f8e7ae;
+  --dark: #080706;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  color: #f8f2e5;
+  background:
+    radial-gradient(ellipse at 50% 10%, #332716, transparent 45%),
+    linear-gradient(140deg,#080706,#17130c,#080706);
+  font-family: Georgia,serif;
+  min-height: 100vh;
+}
+header {
+  text-align: center;
+  padding: 110px 20px 85px;
+  animation: fade 1.5s ease;
+}
+.kicker {
+  color: var(--gold);
+  font: 11px Arial;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+}
+h1 {
+  font-size: clamp(42px,8vw,85px);
+  font-weight: normal;
+  margin: 25px 0;
+  line-height: 1;
+}
+h1 span {
+  display: block;
+  color: var(--light);
+  font-style: italic;
+}
+.subtitle {
+  color: #b8ad96;
+  letter-spacing: 4px;
+  font: 11px Arial;
+}
+.line {
+  height: 1px;
+  background: linear-gradient(90deg,transparent,var(--gold),transparent);
+  max-width: 800px;
+  margin: auto;
+}
+main {
+  max-width: 760px;
+  width: 90%;
+  margin: 70px auto 100px;
+}
+.heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+.heading small {
+  color: var(--gold);
+  letter-spacing: 4px;
+  font: 10px Arial;
+  text-transform: uppercase;
+}
+.heading h2 {
+  font-size: 32px;
+  font-weight: normal;
+}
+.site {
+  display: block;
+  padding: 27px;
+  border-radius: 5px;
+  color: #211908;
+  text-decoration: none;
+  background: linear-gradient(110deg,#a77b2e,#f8e7ae,#c49b49);
+  font: bold 19px Arial;
+  box-shadow: 0 0 30px #d8b45b30;
+  transition: .3s;
+  animation: fade 1.5s ease;
+}
+.site:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 0 45px #d8b45b80;
+}
+.site span {
+  float: right;
+}
+.coming {
+  text-align: center;
+  color: #91836a;
+  font: 11px Arial;
+  letter-spacing: 3px;
+  margin: 30px 0 90px;
+}
+
+/* NEUIGKEITEN */
+
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 18px;
+}
+.news {
+  background: linear-gradient(145deg,#241e12,#100e09);
+  border: 1px solid #b58b3d66;
+  border-radius: 5px;
+  padding: 24px;
+  transition: .3s;
+  animation: fade 1.5s ease;
+}
+.news:hover {
+  transform: translateY(-5px);
+  border-color: var(--gold);
+  box-shadow: 0 10px 35px #d8b45b20;
+}
+.news-date {
+  color: var(--gold);
+  font: 10px Arial;
+  letter-spacing: 2px;
+}
+.news h3 {
+  color: var(--light);
+  font-size: 20px;
+  font-weight: normal;
+}
+.news p {
+  color: #aaa18d;
+  font: 13px/1.7 Arial;
+}
+.tag {
+  color: var(--gold);
+  font: 9px Arial;
+  letter-spacing: 2px;
+  border: 1px solid #b58b3d66;
+  padding: 6px;
+  display: inline-block;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 1px solid #b58b3d55;
+}
+.brand {
+  color: var(--light);
+  letter-spacing: 2px;
+}
+.rights {
+  color: #91836a;
+  font: 11px Arial;
+  margin-top: 12px;
+}
+button {
+  cursor: pointer;
+  margin-top: 25px;
+  padding: 13px 27px;
+  color: var(--light);
+  background: transparent;
+  border: 1px solid var(--gold);
+  letter-spacing: 3px;
+  transition: .3s;
+}
+button:hover {
+  background: var(--gold);
+  color: #171107;
+}
+
+/* IMPRESSUM */
+
+dialog {
+  background: #100e09;
+  color: white;
+  border: 1px solid var(--gold);
+  border-radius: 5px;
+  padding: 35px;
+  max-width: 400px;
+  width: 85%;
+  text-align: center;
+}
+dialog::backdrop {
+  background: #000c;
+  backdrop-filter: blur(6px);
+}
+dialog h2 { color: var(--light); }
+dialog p {
+  font: 14px/2 Arial;
+  color: #d4c9b2;
+}
+@keyframes fade {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media(max-width:550px) {
+  .news-grid { grid-template-columns: 1fr; }
+  header { padding-top: 85px; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="kicker">Eine Marke von Mamor Köstlich</div>
+  <h1>
+    Mamor Köstlich
+    <span>Holdings</span>
+  </h1>
+  <div class="subtitle">UNSERE DIGITALE UNTERNEHMENSWELT</div>
+</header>
+
+<div class="line"></div>
+
+<main>
+
+  <div class="heading">
+    <small>Das Portfolio</small>
+    <h2>Unsere Webseiten</h2>
+  </div>
+
+  <a class="site"
+     href="https://doner-coral.vercel.app"
+     target="_blank">
+    Der Dönerladen
+    <span>↗</span>
+  </a>
+
+  <div class="coming">
+    WEITERE WEBSEITEN FOLGEN
+  </div>
+
+  <div class="heading">
+    <small>Aus dem Unternehmen</small>
+    <h2>Neuigkeiten</h2>
+  </div>
+
+  <div class="news-grid">
+
+    <article class="news">
+      <div class="news-date">03. DEZEMBER 2026</div>
+      <h3>Holdings nimmt den Betrieb auf</h3>
+      <p>
+        Mamor Köstlich Holdings bündelt ab sofort
+        alle digitalen Projekte unter einem
+        gemeinsamen Unternehmensdach.
+      </p>
+      <span class="tag">UNTERNEHMEN</span>
+    </article>
+
+    <article class="news">
+      <div class="news-date">DEMNÄCHST</div>
+      <h3>Neue Webseiten geplant</h3>
+      <p>
+        Die Unternehmensgruppe arbeitet an
+        mehreren neuen digitalen Angeboten.
+        Weitere Informationen folgen.
+      </p>
+      <span class="tag">EXPANSION</span>
+    </article>
+
+    <article class="news">
+      <div class="news-date">DEMNÄCHST</div>
+      <h3>Digitale Expansion angekündigt</h3>
+      <p>
+        Die Holdings prüft neue Projekte und
+        zusätzliche Markenauftritte für das
+        eigene Web-Portfolio.
+      </p>
+      <span class="tag">STRATEGIE</span>
+    </article>
+
+    <article class="news">
+      <div class="news-date">LAUFEND</div>
+      <h3>Das Portfolio wächst</h3>
+      <p>
+        Weitere Webseiten werden nach ihrer
+        Veröffentlichung in das Portfolio
+        aufgenommen.
+      </p>
+      <span class="tag">PORTFOLIO</span>
+    </article>
+
+  </div>
+</main>
+
+<footer>
+  <div class="brand">
+    Mamor Köstlich Holdings 2026
+  </div>
+  <div class="rights">
+    Keine Rechte Vorbehalten
+  </div>
+  <button onclick="document.getElementById('impressum').showModal()">
+    IMPRESSUM
+  </button>
+</footer>
+
+<dialog id="impressum">
+  <h2>Impressum</h2>
+  <p>
+    <strong>Mamor Köstlich</strong><br>
+    Dönergasse -37<br>
+    56799<br>
+    Dönercity
+  </p>
+  <p>Alle Angaben sind frei erfunden.</p>
+  <button onclick="document.getElementById('impressum').close()">
+    SCHLIESSEN
+  </button>
+</dialog>
+
+</body>
+</html>
